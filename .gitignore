@@ -1,0 +1,22 @@
+# Yocto / Poky 빌드 결과물 (대용량)
+poky/build/
+poky/downloads/
+poky/sstate-cache/
+
+# oe-init-build-env 이 생성하는 별도 빌드 디렉토리
+build/
+
+# Poky 레퍼런스 배포판 (직접 클론: git clone https://git.yoctoproject.org/poky)
+poky/
+
+# 빌드 캐시 아카이브 (sstate / downloads)
+*.tar.bz2
+*.tar.gz
+
+# BitBake 런타임 캐시
+*.pyc
+__pycache__/
+
+# 에디터
+.vscode/
+*.swp
