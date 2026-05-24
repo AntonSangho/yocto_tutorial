@@ -160,4 +160,20 @@ path에 bitbake 실행경로를 추가한다는 점
 제가 이번에 한것은 데스크톱에 원격 ssh로 접속해서 진행한업니다.만약 내가 현재의 노트북에서 빌드할 경우 외장하드를 연결해서 하는게 같은걸까요? 이떄 ssd나  hdd어떤걸 해야하나요?
 
 
+Q1. BSP레이어가 없으면 왜 RPI3 이미지를 만들 수 없는가? 
+없습니다. machine = "raspberrypi3-64"정의 자체가 meta-rasberrypi안에 있기 때문이다. yocto는 이 레이어가 없으면 rasberrypi3-64가 어떤 cpu를 쓰는지, 어떤 커널 설정이 필요한지, 어떤 부트로더를 써야 하는 지알수 없다. 
 
+Q2. meta-raspberrypi 는 어떤 종류의 파일을 제공하는가? 
+- machine 설정( raspberrypi3-64.conf) - cpu 아키텍처 정의 
+- 디바이스트리 (.dtb) - 하드웨어 구조 기술 
+- 디바이스트리.오버레이 (.dtbo) - 카메라, UART 등 주변 장치 설정
+- GPU 펌웨어. 부트파일(bootfiles) - rpi3 고유 부팅에 필요한 파일 
+- Wifi 펌웨어 레시피 ( linux-firmware-rpidistro) - BCM434555 칩 드라이버 
+
+Q3. 내 레이어가 meta-raspberrypi와 충돌 없이 공존하려면 무엇이 필요한가? 
+우선순위가 낮으면 영향을 덜 주기 때문에 충돌이 없습니다. 
+Q4. LAYERSERIES_COMPAT의 역할은? 
+특정 버전에 맞춰서 레이어를 만드는 역할이다. 
+
+Q5.DEPENDS와 RDEPENDS의 차이는?
+- DEPENDS는 빌드 시점에 필요한것(컴파일러, 빌드 도구), REDEPENDS는 런타임에 이미지안에 같이 설치도야하는 것 입니다.
